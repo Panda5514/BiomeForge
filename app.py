@@ -43,12 +43,12 @@ PRESET_STYLES = {
 # --- PAGE CONFIG ---
 st.set_page_config(page_title="BiomeForge Studio", page_icon="🏭", layout="wide")
 
-st.title("🏭 BiomeForge: AI Asset Pipeline")
+st.title("BiomeForge: AI Asset Pipeline")
 st.markdown("Generate coherent, production-ready texture packs for Unity/Unreal.")
 
 # --- SIDEBAR: API KEYS ---
 with st.sidebar:
-    st.header("ℹ️ Runtime Info")
+    st.header("Runtime Info")
     st.markdown("API keys are loaded securely from `.env`.")
     st.code(f"Model: {MODEL_NAME}")
 
@@ -77,14 +77,14 @@ def apply_preset():
         # or you could reset it. Here we keep it flexible.
 
 # --- SECTION 1: THE IMAGINATION ENGINE ---
-st.subheader("🧠 1. Imagine Your Game")
+st.subheader("1. Imagine Your Game")
 with st.container(border=True):
     col1, col2 = st.columns([3, 1])
     with col1:
         game_idea = st.text_input("Describe your game world:", placeholder="E.g., A post-apocalyptic bike racing game in a flooded neon city.")
     with col2:
         st.write("") # Spacer
-        if st.button("✨ Dream it Up", use_container_width=True):
+        if st.button("Dream it Up", use_container_width=True):
             if not LLM_API_KEY or not MODEL_NAME:
                 st.error("Missing llm_api or model_name in .env")
             else:
@@ -114,7 +114,7 @@ with st.container(border=True):
                         st.error(f"Imagination failed: {e}")
 
 # --- SECTION 2: THE CONTROLS (EDITABLE) ---
-st.subheader("🎛️ 2. Configure Global Style")
+st.subheader("2. Configure Global Style")
 
 # PRESET SELECTOR
 # We bind this directly to the session_state key we manipulated above
@@ -160,7 +160,7 @@ with c2:
 # C. Camera (Locked)
 with c3:
     st.markdown("**Camera Settings**")
-    st.info(f"📐 {st.session_state['global_style']['camera']['angle']}")
+    st.info(f"{st.session_state['global_style']['camera']['angle']}")
     st.caption("Locked to ensure tileability")
 
 # D. Art Style
@@ -173,7 +173,7 @@ with c4:
     )
 
 # --- SECTION 3: ASSET MANIFEST ---
-st.subheader("📋 3. Asset Manifest")
+st.subheader("3. Asset Manifest")
 with st.expander("Manage Assets", expanded=True):
     df = pd.DataFrame(st.session_state["manifest"], columns=["Asset Name"])
     edited_df = st.data_editor(df, num_rows="dynamic", use_container_width=True)
@@ -181,7 +181,7 @@ with st.expander("Manage Assets", expanded=True):
 
 # --- SECTION 4: GENERATION ---
 st.divider()
-if st.button("🚀 Forge Texture Pack", type="primary", use_container_width=True):
+if st.button("Forge Texture Pack", type="primary", use_container_width=True):
     if not BRIA_API_KEY:
         st.error("Missing bria_api in .env")
     else:
@@ -212,7 +212,7 @@ if st.button("🚀 Forge Texture Pack", type="primary", use_container_width=True
 
 # --- SECTION 5: GALLERY ---
 if st.session_state["generated_assets"]:
-    st.subheader("📦 Generated Pack")
+    st.subheader("Generated Pack")
     
     cols = st.columns(4)
     for idx, asset in enumerate(st.session_state["generated_assets"]):
